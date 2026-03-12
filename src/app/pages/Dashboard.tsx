@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { WorldMap } from "../components/dashboard/WorldMap";
+import GeoGlobe from "../components/dashboard/GeoGlobe";
 import { DisruptionAlerts } from "../components/dashboard/DisruptionAlerts";
 import { SectorImpact } from "../components/dashboard/SectorImpact";
 import { SupplyChainRisk } from "../components/dashboard/SupplyChainRisk";
@@ -109,6 +111,7 @@ function SectionHeader({ title, subtitle, badge }: { title: string; subtitle?: s
 }
 
 export function Dashboard() {
+  const [view3D, setView3D] = useState(true);
   return (
     <div className="p-6 flex flex-col gap-5" style={{ minHeight: "100%" }}>
       {/* KPI Row */}
@@ -165,12 +168,53 @@ export function Dashboard() {
       {/* World Map */}
       <GlassCard>
         <div className="p-5">
-          <SectionHeader
-            title="India Trade Intelligence Map"
-            subtitle="India's trade routes, port infrastructure & disruption monitoring"
-            badge="LIVE"
-          />
-          <WorldMap />
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h2 style={{ fontFamily: "Poppins, sans-serif", fontSize: 14, color: "#E2E8F0", fontWeight: 600, margin: 0 }}>
+                India Trade Intelligence Map
+              </h2>
+              <p style={{ fontFamily: "Roboto, sans-serif", fontSize: 11, color: "#475569", marginTop: 2 }}>
+                India's trade routes, port infrastructure & disruption monitoring
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              {/* LIVE badge */}
+              <span
+                className="px-2 py-1 rounded-lg"
+                style={{ background: "rgba(59,130,246,0.12)", color: "#60A5FA", fontFamily: "Space Grotesk, sans-serif", fontSize: 10, fontWeight: 600, border: "1px solid rgba(59,130,246,0.2)" }}
+              >
+                LIVE
+              </span>
+              {/* 3D / 2D toggle pill */}
+              <div
+                style={{ display: "flex", background: "rgba(15,23,42,0.8)", border: "1px solid rgba(59,130,246,0.2)", borderRadius: 8, padding: 3, gap: 2 }}
+              >
+                <button
+                  onClick={() => setView3D(true)}
+                  style={{
+                    padding: "4px 14px", borderRadius: 6, fontSize: 11, fontWeight: 700, cursor: "pointer", border: "none", transition: "all 0.2s",
+                    background: view3D ? "rgba(59,130,246,0.25)" : "transparent",
+                    color: view3D ? "#93c5fd" : "#475569",
+                    boxShadow: view3D ? "0 0 10px rgba(59,130,246,0.2)" : "none",
+                  }}
+                >
+                  🌐 3D Globe
+                </button>
+                <button
+                  onClick={() => setView3D(false)}
+                  style={{
+                    padding: "4px 14px", borderRadius: 6, fontSize: 11, fontWeight: 700, cursor: "pointer", border: "none", transition: "all 0.2s",
+                    background: !view3D ? "rgba(34,197,94,0.18)" : "transparent",
+                    color: !view3D ? "#4ade80" : "#475569",
+                    boxShadow: !view3D ? "0 0 10px rgba(34,197,94,0.15)" : "none",
+                  }}
+                >
+                  🗺 2D Map
+                </button>
+              </div>
+            </div>
+          </div>
+          {view3D ? <GeoGlobe /> : <WorldMap />}
         </div>
       </GlassCard>
 
