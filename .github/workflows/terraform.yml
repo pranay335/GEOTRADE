@@ -1,24 +1,24 @@
 name: Terraform Local
 on:
-push:
-branches:
-- practical
+  push:
+    branches:
+      - practical
 jobs:
-terraform:
-runs-on: ubuntu-latest
-steps:
-- name: Checkout code
-uses: actions/checkout@v3
-- name: Setup Terraform
-uses: hashicorp/setup-terraform@v2
-- name: Init
-run: terraform init
-- name: Plan
-run: terraform plan
-- name: Apply
-run: terraform apply -auto-approve
-- name: Upload hello.txt
-uses: actions/upload-artifact@v4
-with:
-name: hello-file
-path: hello.txt
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v2
+      - name: Init
+        run: terraform init
+      - name: Plan
+        run: terraform plan
+      - name: Apply
+        run: terraform apply -auto-approve
+      - name: Upload hello.txt
+        uses: actions/upload-artifact@v4
+        with:
+          name: hello-file
+          path: hello.txt
